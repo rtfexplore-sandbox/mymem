@@ -56,7 +56,9 @@ def approved_packages(architecture: Path) -> set[str]:
 
 
 def declared_packages(pyproject: Path) -> set[str]:
-    """Every package pyproject.toml names directly."""
+    """Every package pyproject.toml names directly (none if there is no file yet)."""
+    if not pyproject.exists():
+        return set()
     data = tomllib.loads(pyproject.read_text())
     project = data.get("project", {})
     requirements = list(project.get("dependencies", []))
