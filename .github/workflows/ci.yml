@@ -1,0 +1,26 @@
+# My Memory's own PR check, beside the factory's (sf-pr-checks.yml):
+#   approved-packages  fails if pyproject.toml names a package not in the
+#                      Packages table of input-docs/architecture.md
+# It is Python-only, so it stays here until step D7 revisits it.
+# Each action is pinned to a full commit id (with its version in a comment),
+# so a moved tag can't change what runs. Dependabot keeps the pins up to date.
+
+name: PR checks
+
+on:
+  pull_request:
+
+# Read only by default. A job asks for more only where it needs it.
+permissions:
+  contents: read
+
+jobs:
+  approved-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # Standard library only, so nothing is installed first.
+      - run: uv run --no-project python scripts/check_packages.py
