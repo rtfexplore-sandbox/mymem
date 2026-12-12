@@ -6,7 +6,7 @@ This is the Current State document. Why each choice was made: [architecture-deci
 
 ## Language and tools
 
-- Python 3.13, managed with uv.
+- Python 3.13.18 exactly, managed with uv. The project pins it in uv's `.python-version` file, and `pyproject.toml` allows only Python 3.13, so every build and every machine uses the same version. Moving to another version is an Input Document change.
 - ruff for lint and formatting, pytest for tests.
 
 ## Packages
