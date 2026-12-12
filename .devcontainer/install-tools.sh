@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
-# Installs Gitleaks at a fixed version, checking the download against its
-# published SHA-256 checksum before installing it. The build workflow runs this
-# too. Add the project's own tools here, checked the same way.
+# Installs uv and Gitleaks at fixed versions, checking each download against
+# its published SHA-256 checksum before installing it. The build workflow runs
+# this too, before the agent starts, so the agent can't add a tool here for its
+# own build: a tool the project needs goes here before the first build.
 # Run once when the Codespace is created (see devcontainer.json).
 set -euo pipefail
+
+# The Python project's tool (input-docs/architecture.md, "Language and tools").
+UV_VERSION="0.13.13"
+# From uv-x86_64-unknown-linux-gnu.tar.gz.sha256 on the uv release page.
+UV_SHA256="f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
 
 # Same version and checksum as the factory's secret scan.
 GITLEAKS_VERSION="8.30.1"
@@ -18,6 +24,14 @@ fi
 work="$(mktemp --directory)"
 trap 'rm --recursive --force "$work"' EXIT
 cd "$work"
+
+uv_tarball="uv-x86_64-unknown-linux-gnu.tar.gz"
+curl --silent --show-error --fail --location --output "$uv_tarball" \
+  "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/${uv_tarball}"
+echo "${UV_SHA256}  ${uv_tarball}" | sha256sum --check
+tar --extract --gzip --file "$uv_tarball"
+$SUDO install --mode=0755 uv-x86_64-unknown-linux-gnu/uv uv-x86_64-unknown-linux-gnu/uvx "$INSTALL_DIR"
+echo "install-tools: uv ${UV_VERSION} installed"
 
 gitleaks_tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
 curl --silent --show-error --fail --location --output "$gitleaks_tarball" \
