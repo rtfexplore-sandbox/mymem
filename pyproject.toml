@@ -1,0 +1,16 @@
+[project]
+name = "mymem"
+version = "0.1.0"
+description = "My Memory: capture notes into a personal knowledge base"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+mym = "mymem.cli:main"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
