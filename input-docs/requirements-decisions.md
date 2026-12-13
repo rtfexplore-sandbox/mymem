@@ -51,3 +51,12 @@ Decided by Rob.
 Decided by Rob.
 
 - **Name.** The product is My Memory. The command is `mym`, the repository and the Python package are `mymem`, the setting is `MYM_CAPTURE_DIR` and the default capture folder is `~/mymem/captures`. Why: "MyBrain" was a placeholder. Building the new repository under the real name from the start avoids a rename later. Renaming the prototype as a factory test was the alternative.
+
+## 2026-12-12: Edge cases found while building
+
+Decided by Rob, from the findings of the builds of PR Order #3 (issue #15) and PR Order #4 (issue #17). Each accepts the choice the build made.
+
+- **A bare `mym` is a usage error (CAP-8).** It prints usage to standard error and exits with code 2. Why: a command is required, the same as a missing `--text`.
+- **Empty text is checked before the folder (CAP-4).** When both are wrong, the empty-text error is reported. Why: the text is the person's own input, so it is the first thing to fix.
+- **A capture folder path that is a file is reported as "does not exist" (CAP-5).** Why: no new message, and the person's fix is the same. A separate "is not a folder" message was the alternative, which would need a rework PR Order.
+- **Every write failure uses the CAP-6 message (CAP-6).** A full disk or any other system error gives `could not write the capture in <folder>: <reason>`, and a partly written file is deleted. Why: one format for every write failure, and CAP-6 already says no file is left.
