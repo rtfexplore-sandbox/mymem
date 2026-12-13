@@ -34,7 +34,7 @@ jobs:
     concurrency:
       group: sf-pause
       cancel-in-progress: false
-    uses: rtfexplore-sandbox/software-factory/.github/workflows/pause.yml@main
+    uses: rtfexplore-sandbox/software-factory/.github/workflows/pause.yml@d6c7db7eef528e75f85cc4b64b03bd492e3413d6 # v0.1.0
     permissions: {}
     with:
       issue-number: ${{ github.event.issue.number }}
