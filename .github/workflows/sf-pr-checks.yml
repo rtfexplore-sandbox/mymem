@@ -17,6 +17,6 @@ permissions:
 
 jobs:
   sf:
-    uses: rtfexplore-sandbox/software-factory/.github/workflows/pr-checks.yml@main
+    uses: rtfexplore-sandbox/software-factory/.github/workflows/pr-checks.yml@d6c7db7eef528e75f85cc4b64b03bd492e3413d6 # v0.1.0
     permissions:
       contents: read
