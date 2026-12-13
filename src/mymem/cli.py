@@ -2,10 +2,11 @@
 
 import argparse
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
-from mymem.capture import capture_text
+from mymem.capture import CaptureError, capture_text
 
 
 def current_time() -> datetime:
@@ -31,6 +32,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    path = capture_text(args.text, capture_folder(), current_time())
+    try:
+        path = capture_text(args.text, capture_folder(), current_time())
+    except CaptureError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
     print(path)
     return 0

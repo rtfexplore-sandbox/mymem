@@ -144,3 +144,66 @@ def test_cap_1_end_to_end_saves_capture(tmp_path):
         r"captured: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d", lines[1]
     )
     assert lines[4] == FUNCTOR
+
+
+def test_cap_3_command_same_second_prints_suffixed_path(folder, capsys):
+    cli.main(["capture", "add", "--text", FUNCTOR])
+    capsys.readouterr()
+    code = cli.main(["capture", "add", "--text", "Morphism: an arrow"])
+    assert code == 0
+    assert capsys.readouterr().out == f"{folder / '2026-12-07-154210-2.md'}\n"
+    assert FUNCTOR in (folder / "2026-12-07-154210.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("text", ["", "   "])
+def test_cap_4_command_empty_text_exits_1(text, folder, capsys):
+    code = cli.main(["capture", "add", "--text", text])
+    out = capsys.readouterr()
+    assert code == 1
+    assert out.out == ""
+    assert out.err == "error: the text is empty, nothing was captured\n"
+    assert list(folder.iterdir()) == []
+
+
+def test_cap_5_command_missing_folder_exits_1(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("MYM_CAPTURE_DIR", "no-such-folder")
+    code = cli.main(["capture", "add", "--text", FUNCTOR])
+    out = capsys.readouterr()
+    assert code == 1
+    assert out.out == ""
+    assert out.err == (
+        f"error: the capture folder does not exist: {tmp_path / 'no-such-folder'}\n"
+    )
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_cap_6_command_unwritable_folder_exits_1(folder, monkeypatch, capsys):
+    def refuse(*args, **kwargs):
+        raise PermissionError(13, "Permission denied", "x")
+
+    monkeypatch.setattr("builtins.open", refuse)
+    code = cli.main(["capture", "add", "--text", FUNCTOR])
+    monkeypatch.undo()
+    out = capsys.readouterr()
+    assert code == 1
+    assert out.out == ""
+    assert out.err == (
+        f"error: could not write the capture in {folder}: Permission denied\n"
+    )
+    assert list(folder.iterdir()) == []
+
+
+def test_cap_4_end_to_end_empty_text_is_refused(tmp_path):
+    env = {"MYM_CAPTURE_DIR": str(tmp_path), "PATH": str(Path(sys.executable).parent)}
+    done = subprocess.run(
+        ["mym", "capture", "add", "--text", "  "],
+        check=False,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert done.returncode == 1
+    assert done.stdout == ""
+    assert done.stderr == "error: the text is empty, nothing was captured\n"
+    assert list(tmp_path.iterdir()) == []
