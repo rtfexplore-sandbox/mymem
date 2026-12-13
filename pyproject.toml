@@ -2,7 +2,7 @@
 name = "mymem"
 version = "0.1.0"
 description = "My Memory: capture notes into a personal knowledge base"
-requires-python = ">=3.13"
+requires-python = "==3.13.*"
 dependencies = []
 
 [project.scripts]
