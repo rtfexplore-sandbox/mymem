@@ -194,6 +194,45 @@ def test_cap_6_command_unwritable_folder_exits_1(folder, monkeypatch, capsys):
     assert list(folder.iterdir()) == []
 
 
+def test_cap_9_version_prints_name_and_number(capsys):
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["--version"])
+    out = capsys.readouterr()
+    assert stop.value.code == 0
+    assert out.out == "mym 0.1.0\n"
+    assert out.err == ""
+
+
+def test_cap_9_version_works_without_capture_folder(tmp_path, monkeypatch, capsys):
+    missing = tmp_path / "no-such-folder"
+    monkeypatch.setenv("MYM_CAPTURE_DIR", str(missing))
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["--version"])
+    out = capsys.readouterr()
+    assert stop.value.code == 0
+    assert out.out == "mym 0.1.0\n"
+    assert out.err == ""
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_cap_9_end_to_end_version(tmp_path):
+    env = {
+        "MYM_CAPTURE_DIR": str(tmp_path / "no-such-folder"),
+        "PATH": str(Path(sys.executable).parent),
+    }
+    done = subprocess.run(
+        ["mym", "--version"],
+        check=False,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert done.returncode == 0
+    assert done.stdout == "mym 0.1.0\n"
+    assert done.stderr == ""
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_cap_4_end_to_end_empty_text_is_refused(tmp_path):
     env = {"MYM_CAPTURE_DIR": str(tmp_path), "PATH": str(Path(sys.executable).parent)}
     done = subprocess.run(

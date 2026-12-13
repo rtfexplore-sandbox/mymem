@@ -6,6 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import mymem
 from mymem.capture import CaptureError, capture_text
 
 
@@ -22,6 +23,9 @@ def capture_folder() -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mym")
+    parser.add_argument(
+        "--version", action="version", version=f"mym {mymem.__version__}"
+    )
     nouns = parser.add_subparsers(dest="noun", required=True, metavar="command")
     capture = nouns.add_parser("capture", help="save a piece of text")
     verbs = capture.add_subparsers(dest="verb", required=True, metavar="action")
