@@ -29,3 +29,5 @@ To check the code, run `scripts/test` (tests) and `scripts/lint` (lint and forma
 ## How this repository is built
 
 This repository is built by the [Software Factory](https://github.com/rtfexplore-sandbox/software-factory). What My Memory must do, and how, is written in [input-docs/](input-docs/README.md). The work is ordered as PR Orders (GitHub issues labelled `sf:type:pr-order`), and each one is built into exactly one pull request that a person reviews and merges.
+
+The factory version this project uses is pinned in .github/workflows/.
