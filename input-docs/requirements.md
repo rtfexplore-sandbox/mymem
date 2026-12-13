@@ -76,6 +76,7 @@ mym capture add --text "   "
 - Text that is empty or only spaces, tabs or line breaks is refused.
 - Prints `error: the text is empty, nothing was captured` to standard error.
 - Writes no file. Exits with code 1.
+- The text is checked first: when the text is empty and the capture folder is also missing, this is the error reported.
 
 ### CAP-5: The capture folder does not exist
 
@@ -83,13 +84,15 @@ mym capture add --text "   "
 
 - Prints `error: the capture folder does not exist: /tmp/no-such-folder` to standard error.
 - Does not create the folder. Writes no file. Exits with code 1.
+- A path that exists but is a file, not a folder, gets the same message.
 
 ### CAP-6: The capture file cannot be written
 
 The capture folder exists, but My Memory is not allowed to write to it.
 
 - Prints `error: could not write the capture in /tmp/captures: ` followed by the system's short reason, to standard error. Example: `error: could not write the capture in /tmp/captures: Permission denied`. The short reason is the operating system's message alone, not Python's longer `[Errno 13] Permission denied: '...'` text.
-- Writes no file. Exits with code 1.
+- The same format is used for any other failure to write the file, such as a full disk, with the system's short reason for that failure.
+- Writes no file: a file that was partly written before the failure is deleted. Exits with code 1.
 
 ### CAP-7: Help
 
@@ -107,7 +110,7 @@ mym capture add --help
 mym capture add
 ```
 
-- Leaving out `--text`, or giving an unknown command or option, prints a short usage message to standard error and exits with code 2.
+- Leaving out `--text`, giving an unknown command or option, or running `mym` with no command at all, prints a short usage message to standard error and exits with code 2.
 
 ### CAP-9: The version number
 
