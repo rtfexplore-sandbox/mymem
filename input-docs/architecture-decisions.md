@@ -30,3 +30,9 @@ Decided by Rob.
 Decided by Rob. The hands-off build of PR Order #12 (PR 16) made this choice; it is now written in so later commands that write files follow it.
 
 - **Partly written files are deleted.** If a capture file was created but writing it then failed (for example, a full disk), the file is deleted before the error is raised. Why: CAP-6 says a failed capture writes no file. Leaving the partial file was the alternative.
+
+## 2026-12-12: Python version pinned exactly
+
+Decided by Rob, from the findings of the build of PR Order #2 (issue #10).
+
+- **Python 3.13.18, pinned.** The project uses exactly this version, through uv's `.python-version` file, and `pyproject.toml` allows only 3.13. Why: tool versions are planned up front and not left to the builder, and a build should not shift because a newer Python came out. The build of #2 had allowed 3.13 or newer, and the build machine used 3.14.4. "3.13 or newer" was the alternative: less to maintain, but builds can change under you.

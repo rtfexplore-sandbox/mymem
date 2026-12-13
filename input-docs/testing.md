@@ -12,6 +12,8 @@ Every piece of behaviour gets a failing test before the code that makes it pass.
 
 Each scenario in `input-docs/requirements.md` (CAP-1 to CAP-9) has at least one test whose name starts with the scenario's ID in lowercase, such as `test_cap_1_writes_capture_file`. Anyone can then find the tests for a scenario by searching for its ID.
 
+A PR Order that sets up the project and covers no scenario names its tests `test_foundation_` followed by what they check, such as `test_foundation_version_matches_pyproject`.
+
 ## Three levels
 
 | Level | What it checks | How |

@@ -26,3 +26,9 @@ Decided by Rob.
 Decided by Rob.
 
 - **`scripts/test` and `scripts/lint`.** The tests and the lint and format check run through these two scripts. Why: the software factory's shared PR checks call the same script names in every project, so the checks and the ruleset are the same everywhere. One `scripts/check` script was the alternative.
+
+## 2026-12-12: Tests with no scenario
+
+Decided by Rob, from the findings of the build of PR Order #2 (issue #10).
+
+- **`test_foundation_*`.** Tests written for a set-up PR Order that covers no scenario are named `test_foundation_` plus what they check, as the build of #2 did. Why: every test name still says where it comes from. Leaving the agent to choose each time was the alternative.
