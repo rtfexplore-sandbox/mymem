@@ -29,7 +29,7 @@ permissions: {}
 jobs:
   clear-status:
     if: contains(github.event.issue.labels.*.name, 'sf:type:pr-order')
-    uses: rtfexplore-sandbox/software-factory/.github/workflows/clear-status.yml@d6c7db7eef528e75f85cc4b64b03bd492e3413d6 # v0.1.0
+    uses: rtfexplore-sandbox/software-factory/.github/workflows/clear-status.yml@8a8a1e3c5feec312efe065c0579b5d087bc32577 # v0.1.1
     permissions: {}
     with:
       issue-number: ${{ github.event.issue.number }}
@@ -39,7 +39,7 @@ jobs:
 
   start-next:
     if: github.event.issue.state_reason == 'completed'
-    uses: rtfexplore-sandbox/software-factory/.github/workflows/start-next.yml@d6c7db7eef528e75f85cc4b64b03bd492e3413d6 # v0.1.0
+    uses: rtfexplore-sandbox/software-factory/.github/workflows/start-next.yml@8a8a1e3c5feec312efe065c0579b5d087bc32577 # v0.1.1
     permissions: {}
     with:
       issue-number: ${{ github.event.issue.number }}
